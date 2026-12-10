@@ -25,6 +25,15 @@
         { ru: 'Моя бабушка Галя ждёт тебя дома.', en: 'My grandma Galya is waiting for you at home.' },
         { ru: 'Её адрес: улица Мира, дом 5.', en: 'Her address: 5 Mira Street.' }
       ]
+    },
+    1: {
+      caption: "Бабушка Галя left her phone on the table. It buzzes: a message from Маша!",
+      battery: 87,
+      msgs: [
+        { ru: 'Привет! Это Маша. 😊', en: "Hi! It's Masha." },
+        { ru: 'Бабушка Галя — супер, да?', en: 'Grandma Galya is great, right?' },
+        { ru: 'Моя зарядка — в комнате. 📱', en: 'My charger is in the room.' }
+      ]
     }
   };
 

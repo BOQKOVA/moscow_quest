@@ -32,7 +32,7 @@
 
   /* ---------- State ---------- */
   LM.defaultState = () => ({
-    v: 1, created: false, name: '', gender: 'm',
+    v: 1, created: false, name: '', gender: 'm', country: '',
     unlocked: 0,
     done: Array(LM.N).fill(false),
     stars: Array(LM.N).fill(0),
@@ -214,8 +214,15 @@
         const has = s.inventory.includes(r.id) && LM.top.pendingItem !== r.id;
         return `<span class="slot${has ? ' full' : ''}" id="slot-${r.id}" title="${has ? LM.esc(r.en + ' · ' + r.ru) : 'Empty slot'}">${has ? r.emoji : ''}</span>`;
       }).join('');
+      LM.top.measure();
+    },
+    // sticky elements sit just below the sticky top bar
+    measure() {
+      const tb = LM.$('#topbar');
+      if (tb && !tb.hidden) document.documentElement.style.setProperty('--tbh', tb.offsetHeight + 'px');
     }
   };
+  window.addEventListener('resize', () => LM.top.measure());
 
   /* ---------- Overlays: modal & bottom sheet ---------- */
   LM.modal = function ({ html, buttons, cls }) {
