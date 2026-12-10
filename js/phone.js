@@ -56,6 +56,19 @@
         { reply: [{ ru: 'Я помню! 😊', en: 'I remember!' }, { ru: 'Конечно! 👍', en: 'Of course!' }] },
         { ru: 'До вечера! 😘', en: 'See you tonight!' }
       ]
+    },
+    3: {
+      caption: 'Your phone buzzes in your pocket. 📳',
+      battery: 34,
+      msgs: [
+        { ru: 'Привет! Что ты делаешь? 😊', en: 'Hi! What are you doing?' },
+        { reply: [{ ru: 'Я на рынке! 🍎', en: "I'm at the market!" }, { ru: 'Это секрет! 🤫', en: "It's a secret!" }] },
+        { ru: 'Ого! 🤔 Интересно…', en: 'Wow! Interesting…' },
+        { ru: () => LM.g('А ты голодный? 🍽️', 'А ты голодная? 🍽️'), en: 'Are you hungry?' },
+        { reply: [{ ru: 'Да, очень! 😋', en: 'Yes, very!' }, { ru: 'Немного. 🙂', en: 'A little.' }] },
+        { ru: 'Рядом есть хорошее кафе. Там вкусно! ☕', en: "There's a good café nearby. The food is tasty there!" },
+        { reply: [{ ru: 'Отлично! Спасибо! 🙏', en: 'Great! Thank you!' }, { ru: 'Супер! 👍', en: 'Super!' }] }
+      ]
     }
   };
 

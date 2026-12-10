@@ -202,7 +202,7 @@
       const hearts = LM.run ? LM.run.hearts : 3;
       LM.$('#tb-hearts').innerHTML = [0, 1, 2].map(i =>
         `<span class="heart${i < hearts ? '' : ' lost'}">${i < hearts ? '❤️' : '🤍'}</span>`).join('');
-      LM.$('#tb-rub-n').textContent = s.rubles + (LM.run && LM.run.first ? LM.run.shownEarned || 0 : 0);
+      LM.$('#tb-rub-n').textContent = s.rubles + (LM.run && LM.run.first ? (LM.run.shownEarned || 0) - (LM.run.spent || 0) : 0);
       const mins = LM.clockMinutes();
       LM.$('#tb-clock-n').textContent = LM.fmtTime(mins);
       const clock = LM.$('#tb-clock');

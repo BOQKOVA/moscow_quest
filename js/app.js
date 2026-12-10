@@ -157,6 +157,9 @@
       stage: stage(),
       alive,
       progress(i, n) { setProgress(`Game ${gi + 1}/${nGames} · ${Math.min(i + 1, n)}/${n}`, i / n); },
+      // real money (first playthrough only; a replay is just practice)
+      first: run.first,
+      spend(n) { if (run.first) { run.spent = (run.spent || 0) + n; LM.top.render(); LM.restartAnim(LM.$('#tb-rub') || LM.$('#tb-rub-n'), 'anim-shake'); } },
       async correct(el, opts = {}) {
         if (!alive()) return LM.never();
         LM.fx.flash('good');
@@ -242,7 +245,7 @@
     if (first) {
       s.done[idx] = true;
       s.unlocked = Math.max(s.unlocked, Math.min(idx + 1, LM.N - 1));
-      s.rubles += run.earned + bonus;
+      s.rubles += run.earned + bonus - (run.spent || 0);
       s.minutes[idx] = mins;
       if (rewardId && !s.inventory.includes(rewardId)) s.inventory.push(rewardId);
     } else {
@@ -271,7 +274,7 @@
         <div class="big-stars" aria-label="${stars} of 3 stars">${[0, 1, 2].map(k => `<span class="${k < stars ? 'on' : ''}" style="--d:${k * 0.22}s">★</span>`).join('')}</div>
         <div class="stat-row">
           <span class="chip">🕐 Now ${LM.fmtTime(LM.clockMinutes())}</span>
-          ${first ? `<span class="chip">💰 +${run.earned + bonus} ₽</span>` : '<span class="chip">🔁 Replay</span>'}
+          ${first ? `<span class="chip">💰 +${run.earned + bonus} ₽</span>${run.spent ? `<span class="chip">🛍️ −${run.spent} ₽</span>` : ''}` : '<span class="chip">🔁 Replay</span>'}
           <span class="chip">${m ? '❌' : '✅'} ${m} mistake${m === 1 ? '' : 's'}</span>
         </div>
         ${meta.reward ? `<div class="reward-card${first ? '' : ' collected'}">
