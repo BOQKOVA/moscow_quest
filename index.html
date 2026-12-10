@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lost in Moscow · Russian Gym</title>
+  <meta name="description" content="Lost in Moscow: a quest game for A1 learners of Russian. Get across Moscow and reach Masha's birthday party by 19:00.">
+  <meta name="theme-color" content="#FE98C0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FE98C0'/%3E%3Cstop offset='1' stop-color='%233DD0EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='url(%23g)' stroke='%23000' stroke-width='5'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Bricolage Grotesque, Arial Black, sans-serif' font-weight='800' font-size='38' fill='%23000'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bricolage Grotesque has no Cyrillic glyphs, so Onest (also Google Fonts) renders the Russian text. -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Onest:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="gym-link" href="https://russian-gym.vercel.app/">← Check out Russian Gym</a>
+
+  <!-- TOP BAR -->
+  <header id="topbar" class="topbar" hidden>
+    <div class="tb-row">
+      <div class="tb-player"><span class="tb-ava" id="tb-ava">👨</span><span class="tb-name" id="tb-name"></span></div>
+      <div class="tb-stats">
+        <div class="chip" id="tb-hearts" aria-label="Hearts"></div>
+        <div class="chip" id="tb-rub" aria-label="Rubles">💰 <b id="tb-rub-n">1000</b>&nbsp;₽</div>
+        <div class="chip chip-clock" id="tb-clock" aria-label="Time"><span class="clock-ico"></span><b id="tb-clock-n">10:00</b></div>
+      </div>
+    </div>
+    <div class="tb-inv" id="tb-inv" aria-label="Inventory"></div>
+  </header>
+
+  <main id="app">
+    <!-- START -->
+    <section id="scr-start" class="screen">
+      <div class="start-wrap">
+        <div class="start-art" aria-hidden="true">
+          <svg viewBox="0 0 400 190" class="skyline">
+            <circle cx="330" cy="46" r="26" fill="#FE98C0" stroke="#000" stroke-width="4"/>
+            <g class="plane-fly">
+              <path d="M40 62 l58 -8 l18 -16 l10 0 l-8 18 l26 -2 l8 -10 l7 0 l-4 14 l4 14 l-7 0 l-8 -10 l-26 -2 l8 18 l-10 0 l-18 -16 l-58 -8z" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+            </g>
+            <rect x="0" y="150" width="400" height="40" fill="#000"/>
+            <!-- Kremlin-ish tower -->
+            <rect x="40" y="96" width="44" height="60" fill="#EB583D" stroke="#000" stroke-width="4"/>
+            <rect x="50" y="74" width="24" height="24" fill="#EB583D" stroke="#000" stroke-width="4"/>
+            <path d="M48 76 L62 34 L76 76z" fill="#80EB3D" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M62 22 l3 7 7 0 -5.5 4.5 2 7 -6.5 -4 -6.5 4 2 -7 -5.5 -4.5 7 0z" fill="#FE98C0" stroke="#000" stroke-width="2.5"/>
+            <rect x="0" y="122" width="44" height="34" fill="#EB583D" stroke="#000" stroke-width="4"/>
+            <rect x="84" y="122" width="56" height="34" fill="#EB583D" stroke="#000" stroke-width="4"/>
+            <path d="M4 122 v-8 h8 v8 M20 122 v-8 h8 v8 M88 122 v-8 h8 v8 M106 122 v-8 h8 v8 M124 122 v-8 h8 v8" fill="#EB583D" stroke="#000" stroke-width="3"/>
+            <!-- onion domes -->
+            <rect x="160" y="100" width="90" height="56" fill="#fff" stroke="#000" stroke-width="4"/>
+            <path d="M172 100 v-14 h22 v14 M216 100 v-20 h22 v20" fill="#fff" stroke="#000" stroke-width="4"/>
+            <path d="M183 86 c-16 -8 -12 -22 0 -32 c12 10 16 24 0 32z" fill="#3DD0EB" stroke="#000" stroke-width="4"/>
+            <path d="M227 80 c-18 -9 -14 -26 0 -38 c14 12 18 29 0 38z" fill="#80EB3D" stroke="#000" stroke-width="4"/>
+            <path d="M205 102 c-14 -7 -10 -20 0 -28 c10 8 14 21 0 28z" fill="#FE98C0" stroke="#000" stroke-width="4"/>
+            <path d="M183 54 v-10 M227 42 v-12 M205 74 v-10" stroke="#000" stroke-width="4"/>
+            <path d="M196 156 v-22 a9 9 0 0 1 18 0 v22" fill="#000"/>
+            <!-- blocks -->
+            <rect x="268" y="84" width="50" height="72" fill="#3DD0EB" stroke="#000" stroke-width="4"/>
+            <rect x="318" y="108" width="40" height="48" fill="#FE98C0" stroke="#000" stroke-width="4"/>
+            <rect x="358" y="96" width="42" height="60" fill="#80EB3D" stroke="#000" stroke-width="4"/>
+            <path d="M278 96 h10 v10 h-10z M298 96 h10 v10 h-10z M278 118 h10 v10 h-10z M298 118 h10 v10 h-10z M326 120 h9 v9 h-9z M342 120 h9 v9 h-9z M368 108 h9 v9 h-9z M384 108 h9 v9 h-9z M368 128 h9 v9 h-9z M384 128 h9 v9 h-9z" fill="#fff" stroke="#000" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="card start-card">
+          <span class="sticker sticker-blue">Russian A1 quest</span>
+          <h1 class="title">Lost in<br><span class="title-hl">Moscow</span></h1>
+          <p class="lead">You're a student who has just landed in Moscow. Your friend <b class="ru">Маша</b> is having her birthday party tonight at <b>19:00</b>, but your phone is dead and you only have <b>1000 ₽</b>.</p>
+          <p class="lead">Get across the city chapter by chapter, collect items, and make it to the party on time!</p>
+          <div class="start-btns">
+            <button class="btn btn-pink btn-big" id="btn-start">Start quest</button>
+            <button class="btn btn-white btn-big" id="btn-continue" hidden>Continue →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARACTER CREATION -->
+    <section id="scr-create" class="screen">
+      <form class="card create-card" id="create-form" novalidate>
+        <span class="sticker sticker-green">Step 1</span>
+        <h2 class="h2">Who are you?</h2>
+        <label class="field">
+          <span class="field-label">Your name</span>
+          <input id="inp-name" class="input" type="text" maxlength="16" autocomplete="given-name" placeholder="e.g. Alex" required>
+        </label>
+        <span class="field-label">Pick your character</span>
+        <div class="gender-pick" role="radiogroup" aria-label="Character">
+          <button type="button" class="gpick" role="radio" aria-checked="true" data-g="m">
+            <span class="gpick-emoji">👨</span>
+            <span class="gpick-ru ru">Ты готов?</span>
+            <small>Russian uses male forms for you</small>
+          </button>
+          <button type="button" class="gpick" role="radio" aria-checked="false" data-g="f">
+            <span class="gpick-emoji">👩</span>
+            <span class="gpick-ru ru">Ты готова?</span>
+            <small>Russian uses female forms for you</small>
+          </button>
+        </div>
+        <p class="hint">In Russian, past-tense verbs and some adjectives change with your gender: <span class="ru">я делал / я делала</span>.</p>
+        <button class="btn btn-pink btn-big btn-block" type="submit">Let's go →</button>
+      </form>
+    </section>
+
+    <!-- MAP -->
+    <section id="scr-map" class="screen">
+      <div class="map-head">
+        <h2 class="h2">Quest map</h2>
+        <p class="hint">Tap the glowing location to play. Party at <b>19:00</b>!</p>
+      </div>
+      <div class="map" id="map"></div>
+      <div class="map-foot">
+        <button class="link-btn" id="btn-reset">Reset game</button>
+      </div>
+    </section>
+
+    <!-- CHAPTER -->
+    <section id="scr-chapter" class="screen">
+      <div class="ch-head">
+        <button class="btn btn-white btn-small" id="ch-back">← Map</button>
+        <div class="ch-title"><small id="ch-num">Chapter 1</small><b id="ch-name" class="ru">Аэропорт</b></div>
+        <div class="ch-prog" id="ch-prog"><span id="ch-prog-label"></span><div class="bar"><i id="ch-prog-bar"></i></div></div>
+      </div>
+      <div class="stage" id="stage"></div>
+    </section>
+  </main>
+
+  <div id="wipe" class="wipe" aria-hidden="true"><div class="wipe-inner"><span id="wipe-emoji"></span><b id="wipe-label"></b></div></div>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="layer"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/chapters/ch1-airport.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
