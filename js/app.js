@@ -14,11 +14,13 @@
     window.scrollTo(0, 0);
   };
 
+  LM.goMap = opts => goMap(opts);
   function goMap(opts = {}) {
     LM.run = null;
     LM.show('map');
     LM.map.render(opts);
     requestAnimationFrame(() => LM.map.scrollToCurrent(false));
+    $('#btn-cert').hidden = !LM.state.done[LM.N - 1];
   }
 
   /* ---------- Start ---------- */
@@ -285,7 +287,7 @@
         ${mistakesHtml}
         <div class="complete-btns">
           <button class="btn btn-white" id="btn-replay">↻ Play again</button>
-          <button class="btn btn-pink btn-big" id="btn-next">${first && meta.reward ? 'Collect &amp; continue →' : 'Back to map →'}</button>
+          <button class="btn btn-pink btn-big" id="btn-next">${idx === LM.N - 1 ? 'Party time! 🎉' : first && meta.reward ? 'Collect &amp; continue →' : 'Back to map →'}</button>
         </div>
       </div>`;
 
@@ -296,6 +298,7 @@
       if (first && rewardId) await flyReward(rewardId);
       LM.top.pendingItem = null;
       LM.top.render();
+      if (idx === LM.N - 1) { LM.wipe({ color: 'var(--pink)', emoji: '🎉', label: 'Party time!' }, () => LM.ending.show()); return; }
       if (first && LM.MESSAGES[idx]) {
         await LM.wait(250);
         await LM.phone(LM.MESSAGES[idx]);
@@ -353,5 +356,6 @@
   initStart();
   initCreate();
   initMap();
+  $('#btn-cert').addEventListener('click', () => LM.wipe({ color: 'var(--pink)', emoji: '🎓', label: 'Your certificate' }, () => LM.ending.show()));
   LM.show('start');
 })();

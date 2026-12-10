@@ -69,6 +69,39 @@
         { ru: 'Рядом есть хорошее кафе. Там вкусно! ☕', en: "There's a good café nearby. The food is tasty there!" },
         { reply: [{ ru: 'Отлично! Спасибо! 🙏', en: 'Great! Thank you!' }, { ru: 'Супер! 👍', en: 'Super!' }] }
       ]
+    },
+    4: {
+      caption: 'You leave the café with a cake. Brrr… it is cold outside! 📳',
+      battery: 52,
+      msgs: [
+        { ru: 'Ну как кафе? 😊', en: 'So how was the café?' },
+        { reply: [{ ru: 'Очень вкусно! 😋', en: 'Very tasty!' }, { ru: 'Супер! Тётя Зина — хорошая! 👩‍🍳', en: 'Super! Aunt Zina is nice!' }] },
+        { ru: 'Ура! 😄 А на улице −20! 🥶', en: "Hooray! And it's −20 outside!" },
+        { ru: 'Купи тёплую одежду!', en: 'Buy some warm clothes!' },
+        { reply: [{ ru: 'Хорошо! 🧣', en: 'OK!' }, { ru: 'Да, холодно! 🥶', en: "Yes, it's cold!" }] }
+      ]
+    },
+    5: {
+      caption: 'You step outside in your new scarf. So warm! 📳',
+      battery: 61,
+      msgs: [
+        { ru: 'Ну что, тепло? 🧣', en: 'So, are you warm?' },
+        { reply: [{ ru: 'Да, очень тепло! 😊', en: "Yes, it's very warm!" }, { ru: 'Да! Шарф — супер! 🧣', en: 'Yes! The scarf is super!' }] },
+        { ru: 'Отлично! Теперь найди мой дом! 🏠', en: 'Great! Now find my house!' },
+        { ru: 'Я живу рядом с парком. 🌳', en: 'I live near the park.' },
+        { reply: [{ ru: 'Хорошо, я иду! 🚶', en: "OK, I'm coming!" }, { ru: 'Супер! До вечера! 👋', en: 'Super! See you tonight!' }] }
+      ]
+    },
+    6: {
+      caption: 'You have the address! Your phone buzzes. 📳',
+      battery: 48,
+      msgs: [
+        { ru: 'Ты где? 😊', en: 'Where are you?' },
+        { reply: [{ ru: 'Я на улице Садовой! 📍', en: "I'm on Sadovaya Street!" }, { ru: 'Я рядом! Дом семь, да? 🏠', en: "I'm nearby! House 7, right?" }] },
+        { ru: 'Да! Ура! 🎉', en: 'Yes! Hooray!' },
+        { ru: 'Все гости уже здесь. Мы ждём тебя!', en: 'All the guests are here already. We are waiting for you!' },
+        { reply: [{ ru: 'Уже иду! 🏃', en: "I'm on my way!" }, { ru: 'Я иду! 🎈', en: "I'm coming!" }] }
+      ]
     }
   };
 
