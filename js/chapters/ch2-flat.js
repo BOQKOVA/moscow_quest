@@ -5,28 +5,77 @@
   const esc = LM.esc;
 
   /* ---------- Where are you from? (Я из + genitive) ---------- */
-  // gen = form after «из»; [ ] marks the changed ending for highlighting
-  const COUNTRIES = [
-    { id: 'england',   en: 'England',          nom: 'Англия',         gen: 'Англи[и]' },
-    { id: 'usa',       en: 'the USA',          nom: 'Америка',        gen: 'Америк[и]' },
-    { id: 'canada',    en: 'Canada',           nom: 'Канада',         gen: 'Канад[ы]' },
-    { id: 'australia', en: 'Australia',        nom: 'Австралия',      gen: 'Австрали[и]' },
-    { id: 'ireland',   en: 'Ireland',          nom: 'Ирландия',       gen: 'Ирланди[и]' },
-    { id: 'germany',   en: 'Germany',          nom: 'Германия',       gen: 'Германи[и]' },
-    { id: 'france',    en: 'France',           nom: 'Франция',        gen: 'Франци[и]' },
-    { id: 'spain',     en: 'Spain',            nom: 'Испания',        gen: 'Испани[и]' },
-    { id: 'italy',     en: 'Italy',            nom: 'Италия',         gen: 'Итали[и]' },
-    { id: 'poland',    en: 'Poland',           nom: 'Польша',         gen: 'Польш[и]' },
-    { id: 'turkey',    en: 'Turkey',           nom: 'Турция',         gen: 'Турци[и]' },
-    { id: 'china',     en: 'China',            nom: 'Китай',          gen: 'Кита[я]' },
-    { id: 'japan',     en: 'Japan',            nom: 'Япония',         gen: 'Япони[и]' },
-    { id: 'korea',     en: 'Korea',            nom: 'Корея',          gen: 'Коре[и]' },
-    { id: 'india',     en: 'India',            nom: 'Индия',          gen: 'Инди[и]' },
-    { id: 'brazil',    en: 'Brazil',           nom: 'Бразилия',       gen: 'Бразили[и]' },
-    { id: 'mexico',    en: 'Mexico',           nom: 'Мексика',        gen: 'Мексик[и]' },
-    { id: 'other',     en: 'Another country',  nom: 'другая страна',  gen: 'друг[ой] стран[ы]' }
+  // [id, English, nominative, form after «из»]; [ ] marks the changed ending for highlighting.
+  // Names like Чили, Перу, ОАЭ never change.
+  const C_DATA = [
+    ['afghanistan', 'Afghanistan', 'Афганистан', 'Афганистан[а]'], ['albania', 'Albania', 'Албания', 'Албани[и]'],
+    ['algeria', 'Algeria', 'Алжир', 'Алжир[а]'], ['argentina', 'Argentina', 'Аргентина', 'Аргентин[ы]'],
+    ['armenia', 'Armenia', 'Армения', 'Армени[и]'], ['australia', 'Australia', 'Австралия', 'Австрали[и]'],
+    ['austria', 'Austria', 'Австрия', 'Австри[и]'], ['azerbaijan', 'Azerbaijan', 'Азербайджан', 'Азербайджан[а]'],
+    ['bangladesh', 'Bangladesh', 'Бангладеш', 'Бангладеш'], ['belarus', 'Belarus', 'Беларусь', 'Беларус[и]'],
+    ['belgium', 'Belgium', 'Бельгия', 'Бельги[и]'], ['bolivia', 'Bolivia', 'Боливия', 'Боливи[и]'],
+    ['brazil', 'Brazil', 'Бразилия', 'Бразили[и]'], ['bulgaria', 'Bulgaria', 'Болгария', 'Болгари[и]'],
+    ['cambodia', 'Cambodia', 'Камбоджа', 'Камбодж[и]'], ['cameroon', 'Cameroon', 'Камерун', 'Камерун[а]'],
+    ['canada', 'Canada', 'Канада', 'Канад[ы]'], ['chile', 'Chile', 'Чили', 'Чили'],
+    ['china', 'China', 'Китай', 'Кита[я]'], ['colombia', 'Colombia', 'Колумбия', 'Колумби[и]'],
+    ['costarica', 'Costa Rica', 'Коста-Рика', 'Коста-Рик[и]'], ['croatia', 'Croatia', 'Хорватия', 'Хорвати[и]'],
+    ['cuba', 'Cuba', 'Куба', 'Куб[ы]'], ['cyprus', 'Cyprus', 'Кипр', 'Кипр[а]'],
+    ['czechia', 'Czech Republic', 'Чехия', 'Чехи[и]'], ['denmark', 'Denmark', 'Дания', 'Дани[и]'],
+    ['ecuador', 'Ecuador', 'Эквадор', 'Эквадор[а]'], ['egypt', 'Egypt', 'Египет', 'Египт[а]'],
+    ['england', 'England', 'Англия', 'Англи[и]'], ['estonia', 'Estonia', 'Эстония', 'Эстони[и]'],
+    ['ethiopia', 'Ethiopia', 'Эфиопия', 'Эфиопи[и]'], ['finland', 'Finland', 'Финляндия', 'Финлянди[и]'],
+    ['france', 'France', 'Франция', 'Франци[и]'], ['georgia', 'Georgia', 'Грузия', 'Грузи[и]'],
+    ['germany', 'Germany', 'Германия', 'Германи[и]'], ['ghana', 'Ghana', 'Гана', 'Ган[ы]'],
+    ['greece', 'Greece', 'Греция', 'Греци[и]'], ['guatemala', 'Guatemala', 'Гватемала', 'Гватемал[ы]'],
+    ['hongkong', 'Hong Kong', 'Гонконг', 'Гонконг[а]'], ['hungary', 'Hungary', 'Венгрия', 'Венгри[и]'],
+    ['iceland', 'Iceland', 'Исландия', 'Исланди[и]'], ['india', 'India', 'Индия', 'Инди[и]'],
+    ['indonesia', 'Indonesia', 'Индонезия', 'Индонези[и]'], ['iran', 'Iran', 'Иран', 'Иран[а]'],
+    ['iraq', 'Iraq', 'Ирак', 'Ирак[а]'], ['ireland', 'Ireland', 'Ирландия', 'Ирланди[и]'],
+    ['israel', 'Israel', 'Израиль', 'Израил[я]'], ['italy', 'Italy', 'Италия', 'Итали[и]'],
+    ['jamaica', 'Jamaica', 'Ямайка', 'Ямайк[и]'], ['japan', 'Japan', 'Япония', 'Япони[и]'],
+    ['jordan', 'Jordan', 'Иордания', 'Иордани[и]'], ['kazakhstan', 'Kazakhstan', 'Казахстан', 'Казахстан[а]'],
+    ['kenya', 'Kenya', 'Кения', 'Кени[и]'], ['korea', 'Korea', 'Корея', 'Коре[и]'],
+    ['kuwait', 'Kuwait', 'Кувейт', 'Кувейт[а]'], ['latvia', 'Latvia', 'Латвия', 'Латви[и]'],
+    ['lebanon', 'Lebanon', 'Ливан', 'Ливан[а]'], ['lithuania', 'Lithuania', 'Литва', 'Литв[ы]'],
+    ['luxembourg', 'Luxembourg', 'Люксембург', 'Люксембург[а]'], ['malaysia', 'Malaysia', 'Малайзия', 'Малайзи[и]'],
+    ['malta', 'Malta', 'Мальта', 'Мальт[ы]'], ['mexico', 'Mexico', 'Мексика', 'Мексик[и]'],
+    ['moldova', 'Moldova', 'Молдова', 'Молдов[ы]'], ['mongolia', 'Mongolia', 'Монголия', 'Монголи[и]'],
+    ['montenegro', 'Montenegro', 'Черногория', 'Черногори[и]'], ['morocco', 'Morocco', 'Марокко', 'Марокко'],
+    ['nepal', 'Nepal', 'Непал', 'Непал[а]'], ['netherlands', 'the Netherlands', 'Нидерланды', 'Нидерланд[ов]'],
+    ['newzealand', 'New Zealand', 'Новая Зеландия', 'Нов[ой] Зеланди[и]'], ['nigeria', 'Nigeria', 'Нигерия', 'Нигери[и]'],
+    ['norway', 'Norway', 'Норвегия', 'Норвеги[и]'], ['pakistan', 'Pakistan', 'Пакистан', 'Пакистан[а]'],
+    ['peru', 'Peru', 'Перу', 'Перу'], ['philippines', 'the Philippines', 'Филиппины', 'Филиппин'],
+    ['poland', 'Poland', 'Польша', 'Польш[и]'], ['portugal', 'Portugal', 'Португалия', 'Португали[и]'],
+    ['qatar', 'Qatar', 'Катар', 'Катар[а]'], ['romania', 'Romania', 'Румыния', 'Румыни[и]'],
+    ['saudiarabia', 'Saudi Arabia', 'Саудовская Аравия', 'Саудовск[ой] Арави[и]'], ['scotland', 'Scotland', 'Шотландия', 'Шотланди[и]'],
+    ['senegal', 'Senegal', 'Сенегал', 'Сенегал[а]'], ['serbia', 'Serbia', 'Сербия', 'Серби[и]'],
+    ['singapore', 'Singapore', 'Сингапур', 'Сингапур[а]'], ['slovakia', 'Slovakia', 'Словакия', 'Словаки[и]'],
+    ['slovenia', 'Slovenia', 'Словения', 'Словени[и]'], ['southafrica', 'South Africa', 'ЮАР', 'ЮАР'],
+    ['spain', 'Spain', 'Испания', 'Испани[и]'], ['srilanka', 'Sri Lanka', 'Шри-Ланка', 'Шри-Ланк[и]'],
+    ['sweden', 'Sweden', 'Швеция', 'Швеци[и]'], ['switzerland', 'Switzerland', 'Швейцария', 'Швейцари[и]'],
+    ['taiwan', 'Taiwan', 'Тайвань', 'Тайван[я]'], ['tanzania', 'Tanzania', 'Танзания', 'Танзани[и]'],
+    ['thailand', 'Thailand', 'Таиланд', 'Таиланд[а]'], ['tunisia', 'Tunisia', 'Тунис', 'Тунис[а]'],
+    ['turkey', 'Turkey', 'Турция', 'Турци[и]'], ['uae', 'the UAE', 'ОАЭ', 'ОАЭ'],
+    ['uganda', 'Uganda', 'Уганда', 'Уганд[ы]'], ['ukraine', 'Ukraine', 'Украина', 'Украин[ы]'],
+    ['uruguay', 'Uruguay', 'Уругвай', 'Уругва[я]'], ['usa', 'the USA', 'Америка', 'Америк[и]'],
+    ['uzbekistan', 'Uzbekistan', 'Узбекистан', 'Узбекистан[а]'], ['venezuela', 'Venezuela', 'Венесуэла', 'Венесуэл[ы]'],
+    ['vietnam', 'Vietnam', 'Вьетнам', 'Вьетнам[а]'], ['wales', 'Wales', 'Уэльс', 'Уэльс[а]'],
+    ['zimbabwe', 'Zimbabwe', 'Зимбабве', 'Зимбабве']
   ];
-  const country = () => COUNTRIES.find(c => c.id === LM.state.country) || null;
+  const sortKey = s => s.replace(/^the /, '');
+  const COUNTRIES = C_DATA.map(([id, en, nom, gen]) => ({ id, en, nom, gen }))
+    .sort((a, b) => sortKey(a.en).localeCompare(sortKey(b.en)));
+  // Not on the list: answer «Я не отсюда» (I'm not from around here)
+  const NOT_HERE = { id: 'other', en: "My country isn't on the list", phrase: 'Я не отсюда.', hl: 'Я [не отсюда].' };
+  const country = () => (LM.state.country === 'other' ? NOT_HERE : COUNTRIES.find(c => c.id === LM.state.country) || null);
+
+  const fromPhrase = c => (c.phrase ? c.phrase : `Я из ${LM.plain(c.gen)}.`);
+  const fromHl = c => (c.phrase ? c.hl : `Я из ${c.gen}.`);
+  const fromRuleFor = c => {
+    if (c.phrase) return 'Я не отсюда = I\'m not from here. To name a country, say я из + the country, and its ending changes: Германия → из Германии.';
+    if (c.nom === LM.plain(c.gen)) return `${c.nom} never changes: я из ${c.nom}. But most countries change their ending after из: Германия → из Германии.`;
+    return `Я из… = I'm from… After из, the ending changes: ${c.nom} → из ${LM.plain(c.gen)}.`;
+  };
 
   function pickCountry(ctx) {
     return new Promise(res => {
@@ -35,22 +84,113 @@
           <div class="game-ico">🌍</div>
           <h2 class="h2">Where are you from?</h2>
           <p class="hint">You'll need it in the chat. In Russian you say <b class="ru">Я из…</b>, and the country's ending changes after <b class="ru">из</b>.</p>
-          <div class="countries">${COUNTRIES.map(c => `<button class="cpick" data-id="${c.id}">${esc(c.en)}</button>`).join('')}</div>
+          <input class="input country-search" type="search" placeholder="🔎 Type your country…" aria-label="Search countries" autocomplete="off">
+          <div class="countries">${COUNTRIES.map(c => `<button class="cpick" data-id="${c.id}" data-s="${esc((c.en + ' ' + c.nom).toLowerCase())}">${esc(c.en)}</button>`).join('')}
+            <p class="countries-none" hidden>No match. Pick "not on the list" below.</p>
+          </div>
+          <button class="cpick cpick-other" data-id="other">🌐 ${esc(NOT_HERE.en)}</button>
           <div class="country-preview" aria-live="polite"><span class="hint">Pick a country</span></div>
           <button class="btn btn-pink btn-big btn-block" id="country-go" disabled>Start the chat →</button>
         </div>`;
       const go = LM.$('#country-go', ctx.stage);
       const prev = LM.$('.country-preview', ctx.stage);
+      const search = LM.$('.country-search', ctx.stage);
+      const none = LM.$('.countries-none', ctx.stage);
+      search.addEventListener('input', () => {
+        const qv = search.value.trim().toLowerCase();
+        let shown = 0;
+        LM.$$('.countries .cpick', ctx.stage).forEach(b => {
+          const hit = !qv || b.dataset.s.includes(qv);
+          b.hidden = !hit;
+          if (hit) shown++;
+        });
+        none.hidden = shown > 0;
+      });
       LM.$$('.cpick', ctx.stage).forEach(b => b.addEventListener('click', () => {
         LM.$$('.cpick', ctx.stage).forEach(x => x.classList.toggle('on', x === b));
-        const c = COUNTRIES.find(x => x.id === b.dataset.id);
-        LM.state.country = c.id;
-        prev.innerHTML = `<span class="ru cp-nom">${esc(c.nom)}</span><span class="cp-arrow">→</span><span class="ru cp-gen">Я из ${LM.hl(c.gen)}.</span>`;
+        LM.state.country = b.dataset.id;
+        const c = country();
+        prev.innerHTML = c.phrase
+          ? `<span class="ru cp-gen">${LM.hl(c.hl)}</span><span class="cp-note">= I'm not from here</span>`
+          : `<span class="ru cp-nom">${esc(c.nom)}</span><span class="cp-arrow">→</span><span class="ru cp-gen">Я из ${LM.hl(c.gen)}.</span>`;
         LM.restartAnim(prev, 'anim-pop');
         go.disabled = false;
       }));
       go.addEventListener('click', () => { LM.save(); res(); }, { once: true });
     });
+  }
+
+  /* ---------- Background motion: бабушка's kitchen (snow, clock, samovar, cat) ---------- */
+  function kitchenScene() {
+    const S = 'stroke="#000"';
+    let snow = '';
+    for (let i = 0; i < 9; i++) {
+      const x = 168 + (i * 23) % 92, d = 3 + (i % 4) * 0.7, b = -(i * 0.55).toFixed(2);
+      snow += `<circle cx="${x}" cy="0" r="${i % 3 ? 2 : 2.8}" fill="#fff"><animateTransform attributeName="transform" type="translate" values="0 6; 6 80" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+    }
+    const steam = (x, b) => `<path d="M${x} 78 q-4 -5 0 -10 q4 -5 0 -10" fill="none" stroke="#9a9a9a" stroke-width="2.5" stroke-linecap="round" opacity="0">
+      <animate attributeName="opacity" values="0;.9;0" dur="3s" begin="${b}s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12" dur="3s" begin="${b}s" repeatCount="indefinite"/></path>`;
+    return `<div class="kitchen" aria-hidden="true"><svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMax meet" overflow="visible">
+      <defs><clipPath id="kwin"><rect x="160" y="14" width="100" height="62"/></clipPath>
+        <pattern id="kdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#FE98C0" opacity=".55"/></pattern></defs>
+      <rect x="-900" width="2400" height="120" fill="#fff3f8"/><rect x="-900" width="2400" height="100" fill="url(#kdots)"/>
+      <!-- window with falling snow -->
+      <rect x="160" y="14" width="100" height="62" fill="#3DD0EB"/>
+      <g clip-path="url(#kwin)">${snow}</g>
+      <rect x="160" y="14" width="100" height="62" fill="none" ${S} stroke-width="4"/>
+      <path d="M210 14 V76 M160 45 H260" ${S} stroke-width="3"/>
+      <rect x="152" y="74" width="116" height="7" fill="#fff" ${S} stroke-width="3"/>
+      <!-- wall clock with a swinging pendulum -->
+      <g transform="translate(340 34)">
+        <g><animateTransform attributeName="transform" type="rotate" values="-18;18;-18" dur="2s" repeatCount="indefinite"/>
+          <path d="M0 10 V36" ${S} stroke-width="2.5"/><circle cy="38" r="5" fill="#FE98C0" ${S} stroke-width="2.5"/></g>
+        <circle r="15" fill="#fff" ${S} stroke-width="3.5"/>
+        <path d="M0 0 V-9" ${S} stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/></path>
+        <path d="M0 0 H6" ${S} stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <!-- floor and table -->
+      <rect x="-900" y="100" width="2400" height="24" fill="#fff" ${S} stroke-width="3"/>
+      <path d="M-900 110 H1500" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+      <rect x="400" y="88" width="190" height="9" rx="2" fill="#80EB3D" ${S} stroke-width="3"/>
+      <path d="M414 97 V101 M576 97 V101" ${S} stroke-width="5"/>
+      <!-- samovar -->
+      <path d="M452 88 L460 78 H480 L488 88z" fill="#EB583D" ${S} stroke-width="3" stroke-linejoin="round"/>
+      <rect x="442" y="38" width="56" height="42" rx="18" fill="#EB583D" ${S} stroke-width="3.5"/>
+      <path d="M446 50 q-10 4 -4 16 M494 50 q10 4 4 16" fill="none" ${S} stroke-width="3"/>
+      <path d="M452 52 h36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <rect x="461" y="28" width="18" height="11" fill="#EB583D" ${S} stroke-width="3"/>
+      <ellipse cx="470" cy="22" rx="15" ry="8" fill="#FE98C0" ${S} stroke-width="3"/>
+      <path d="M484 21 q9 -2 10 -8" fill="none" ${S} stroke-width="3"/>
+      <circle cx="470" cy="13" r="3" fill="#000"/>
+      <path d="M497 66 h13 v5" fill="none" ${S} stroke-width="3.5"/>
+      <rect x="504" y="60" width="9" height="4" rx="1.5" fill="#000"/>
+      <!-- tea pouring into the cup -->
+      <rect x="507.5" y="72" width="3" height="0" fill="#c8641e">
+        <animate attributeName="height" values="0;12;12;0;0" keyTimes="0;.12;.55;.65;1" dur="5s" repeatCount="indefinite"/></rect>
+      <path d="M499 82 h20 l-3 7 h-14z" fill="#fff" ${S} stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M519 83 q5 1 2 5" fill="none" ${S} stroke-width="2"/>
+      <rect x="495" y="88" width="28" height="3" rx="1.5" fill="#fff" ${S} stroke-width="2"/>
+      ${steam(505, 0)}${steam(513, 1.5)}
+      <!-- a black cat strolls across the kitchen -->
+      <g><animateTransform attributeName="transform" type="translate" values="-420 62; 1020 62; 1020 62" keyTimes="0;.7;1" dur="20s" repeatCount="indefinite"/>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0; 0 -1.5; 0 0" dur=".5s" repeatCount="indefinite"/>
+          <path d="M14 22 q-16 -2 -14 -22" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" values="-10 14 22; 12 14 22; -10 14 22" dur="1.2s" repeatCount="indefinite"/></path>
+          <g stroke="#000" stroke-width="5" stroke-linecap="round">
+            <path d="M22 28 V40"><animateTransform attributeName="transform" type="rotate" values="-18 22 28; 18 22 28; -18 22 28" dur=".5s" repeatCount="indefinite"/></path>
+            <path d="M30 28 V40"><animateTransform attributeName="transform" type="rotate" values="18 30 28; -18 30 28; 18 30 28" dur=".5s" repeatCount="indefinite"/></path>
+            <path d="M44 28 V40"><animateTransform attributeName="transform" type="rotate" values="18 44 28; -18 44 28; 18 44 28" dur=".5s" repeatCount="indefinite"/></path>
+            <path d="M52 28 V40"><animateTransform attributeName="transform" type="rotate" values="-18 52 28; 18 52 28; -18 52 28" dur=".5s" repeatCount="indefinite"/></path>
+          </g>
+          <ellipse cx="37" cy="22" rx="23" ry="11" fill="#000"/>
+          <circle cx="62" cy="13" r="10" fill="#000"/>
+          <path d="M54 7 L56 -4 L62 4z M63 4 L69 -4 L70 8z" fill="#000"/>
+          <circle cx="65" cy="12" r="2.3" fill="#80EB3D"/>
+          <path d="M71 16 h7 M71 18 l6 3" stroke="#fff" stroke-width="1" opacity=".8"/>
+        </g>
+      </g>
+    </svg></div>`;
   }
 
   /* ---------- Mini-game 1: Chat ---------- */
@@ -64,10 +204,10 @@
      Options: ok = right; reg = wrong register (ты/вы, привет/здравствуйте) → offended emoji. */
   function buildSteps() {
     const name = LM.state.name;
-    const c = country() || COUNTRIES[0];
-    const from = `Я из ${LM.plain(c.gen)}.`;
-    const fromAns = `Я из ${c.gen}.`;
-    const fromRule = `Я из… = I'm from… After из, the ending changes: ${c.nom} → из ${LM.plain(c.gen)}.`;
+    const c = country() || NOT_HERE;
+    const from = fromPhrase(c);
+    const fromAns = fromHl(c);
+    const fromRule = fromRuleFor(c);
     return [
       { to: 'b', q: 'бабушка Галя: Здравствуйте!',
         say: [['n', 'The door opens. A small old lady smiles at you: it\'s бабушка Галя.'], ['b', 'Здравствуйте!', 'Hello!']],
@@ -228,6 +368,7 @@
       const steps = buildSteps();
       ctx.stage.innerHTML = `
         <div class="chat card">
+          ${kitchenScene()}
           <div class="chat-head">
             <div class="chat-avas"><span>👵</span><span>👦</span></div>
             <div class="chat-title"><b class="ru">бабушка Галя, Петя</b><small>and you</small></div>
@@ -323,10 +464,12 @@
     icon: '📷',
     desc: 'Бабушка Галя comes back and shows you her family photos. Each one is a riddle: read what she says and pick who is in the photo.',
     async run(ctx) {
-      const list = LM.shuffle(RIDDLES).concat(FINAL);
+      // 5 photos: 3 random riddles, then Петя and Маша
+      const list = LM.shuffle(RIDDLES).slice(0, 3).concat(FINAL);
       const n = list.length;
       ctx.stage.innerHTML = `
         <div class="album">
+          ${kitchenScene()}
           <div class="album-book">
             <div class="page page-photo"><div class="photo-wrap" id="photo-wrap"></div></div>
             <div class="page page-talk">

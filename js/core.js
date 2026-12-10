@@ -216,10 +216,9 @@
       }).join('');
       LM.top.measure();
     },
-    // sticky elements sit just below the sticky top bar
+    // the top bar scrolls away with the page, so nothing needs to leave room for it
     measure() {
-      const tb = LM.$('#topbar');
-      if (tb && !tb.hidden) document.documentElement.style.setProperty('--tbh', tb.offsetHeight + 'px');
+      document.documentElement.style.setProperty('--tbh', '0px');
     }
   };
   window.addEventListener('resize', () => LM.top.measure());
